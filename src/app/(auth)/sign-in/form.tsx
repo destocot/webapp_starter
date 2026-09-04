@@ -83,7 +83,7 @@ export function SignInForm() {
                     href='/forgot-password'
                     className='text-muted-foreground hover:text-foreground text-xs hover:underline'
                   >
-                    Forgot?
+                    Forgot password?
                   </Link>
                 </div>
                 <Input

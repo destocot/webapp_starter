@@ -16,7 +16,12 @@ import {
 } from '@/components/ui/card'
 import { requestPasswordReset } from '@/lib/auth-client'
 import Link from 'next/link'
-import { Loader2Icon, MailCheckIcon, TicketIcon } from 'lucide-react'
+import {
+  FolderSearchIcon,
+  Loader2Icon,
+  MailCheckIcon,
+  TicketIcon,
+} from 'lucide-react'
 import { toast } from 'sonner'
 
 const ForgotPasswordSchema = v.object({
@@ -59,6 +64,19 @@ export function ForgotPasswordForm() {
             expires in 1 hour.
           </CardDescription>
         </CardHeader>
+        <CardContent>
+          <div className='bg-muted text-muted-foreground flex items-start gap-2.5 rounded-lg p-3 text-sm'>
+            <FolderSearchIcon className='mt-0.5 h-4 w-4 shrink-0' />
+            <p>
+              <span className='text-foreground font-medium'>
+                Check your spam folder.
+              </span>{' '}
+              These emails often land there. Mark it{' '}
+              <span className='text-foreground font-medium'>Not spam</span> so
+              the next one reaches your inbox.
+            </p>
+          </div>
+        </CardContent>
         <CardFooter className='justify-center text-sm'>
           <Link
             href='/sign-in'
