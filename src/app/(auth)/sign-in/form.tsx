@@ -77,7 +77,15 @@ export function SignInForm() {
           <Field of={form} path={['password']}>
             {(field) => (
               <div className='space-y-1.5'>
-                <Label htmlFor='password'>Password</Label>
+                <div className='flex items-center justify-between'>
+                  <Label htmlFor='password'>Password</Label>
+                  <Link
+                    href='/forgot-password'
+                    className='text-muted-foreground hover:text-foreground text-xs hover:underline'
+                  >
+                    Forgot?
+                  </Link>
+                </div>
                 <Input
                   {...field.props}
                   id='password'

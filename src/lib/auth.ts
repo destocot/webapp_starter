@@ -2,6 +2,7 @@ import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { username } from 'better-auth/plugins'
 import prisma from './prisma'
+import { sendResetPasswordEmail } from './email'
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -28,6 +29,12 @@ export const auth = betterAuth({
     enabled: true,
     autoSignIn: false,
     minPasswordLength: 6,
+    resetPasswordTokenExpiresIn: 60 * 60,
+    // sign out every device once the password changes
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, url }) => {
+      await sendResetPasswordEmail({ to: user.email, name: user.name, url })
+    },
   },
   databaseHooks: {
     user: {
